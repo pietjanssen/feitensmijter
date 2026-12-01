@@ -36,6 +36,19 @@ npm *args: build-image
 shell: build-image
     docker compose run --rm --no-deps app bash
 
-# Remove containers and the node_modules volume
+# Run a Firebase CLI command, e.g. `just firebase hosting:channel:list`
+firebase *args: install
+    docker compose run --rm --no-deps app npm exec -- firebase "$@"
+
+# Log in to Firebase (once; the login is kept in a Docker volume)
+firebase-login: install
+    docker compose run --rm --no-deps app npm exec -- firebase login --no-localhost
+
+# Build and deploy the site to Firebase Hosting (goes live immediately)
+deploy: build
+    docker compose run --rm --no-deps app npm exec -- firebase deploy --only hosting
+
+# Remove containers and the node_modules volume (keeps the Firebase login)
 clean:
-    docker compose down -v
+    docker compose down
+    docker volume rm -f feitensmijter_node_modules
