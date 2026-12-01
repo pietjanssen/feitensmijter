@@ -1,5 +1,5 @@
 import React, {Component} from 'react';
-import {ReactComponent as Logo} from "../../assets/images/feitensmijter_logo.svg";
+import Logo from "../../assets/images/feitensmijter_logo.svg?react";
 import smijt_button from "../../assets/images/smijt-een-feit-button-geen-dropshadow.png";
 import FactItem from "../../models/FactItem";
 import Fact from "../../components/Fact";

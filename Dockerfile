@@ -1,5 +1,5 @@
-# react-scripts 3.4.1 uses webpack 4, which fails on Node 17+ (OpenSSL 3).
-FROM node:16-bullseye
+# Node 26 is the active LTS line.
+FROM node:26-bookworm
 
 WORKDIR /app
 
